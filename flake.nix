@@ -23,7 +23,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, hyprland, nix-colors, ... }:
+  outputs = { nixpkgs, home-manager, hyprland, nix-colors, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -41,7 +41,7 @@
        }
        ./home.nix];
 
-       extraSpecialArgs = { inherit nix-colors; };
+       extraSpecialArgs = { inherit nix-colors; inherit inputs; };
      };
     };
 }
