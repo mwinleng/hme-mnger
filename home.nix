@@ -49,19 +49,20 @@ imports = [
   wayland.windowManager.hyprland = {
     systemd.enable = true;
     settings = {
-      
-      decoration = {
-        shadow_offset = "0 5";
-        "col_shadow" = "rgba(00000099)";
-      };
-
-
       "$mod" = "SUPER";
-
-      bind = [
-        "$mod, RETURTN, exec, ghostty"
-      ];
-
+      bind =
+      [
+        "$mod, W, exec, ghostty"
+      ]
+      ++(
+      bultins.concatLists (builtins.genList (i:
+      let ws = i + 1;
+    in [
+      "$mod, code:1${toString i}, workspace, ${toString ws}"
+      "$mod SHIFT, code:1${toString i}, workspace, movetoworkspace, ${toString ws}"
+        ]
+       )
+      9)
     };
   };
  
