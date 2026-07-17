@@ -46,10 +46,6 @@ imports = [
     };
   };
 
-  wayland.windowManager.hyprland = {
-    systemd.enable = true;
-  };
- 
   services.hypridle = {
       enable = true;
       settings = {
