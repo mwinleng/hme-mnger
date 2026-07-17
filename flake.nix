@@ -17,10 +17,10 @@
     };
     nix-colors.url = "github:misterio77/nix-colors";
 
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
+#    hyprland-plugins = {
+ #     url = "github:hyprwm/hyprland-plugins";
+  #    inputs.hyprland.follows = "hyprland";
+   # };
   };
 
   outputs = { nixpkgs, home-manager, hyprland, nix-colors, ... }@inputs:
