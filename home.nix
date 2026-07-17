@@ -49,16 +49,17 @@ imports = [
   wayland.windowManager.hyprland = {
     systemd.enable = true;
     settings = {
+      "$mod" = "SUPER";
       bind =
       [
-        "SUPER, W, exec, ghostty"
+        "$mod, RETURN, exec, ghostty"
       ]
       ++(
       builtins.concatLists (builtins.genList (i:
       let ws = i + 1;
     in [
-      "SUPER, code:1${toString i}, workspace, ${toString ws}"
-      "SUPER SHIFT, code:1${toString i}, workspace, movetoworkspace, ${toString ws}"
+      "$mod, code:1${toString i}, workspace, ${toString ws}"
+      "$mod SHIFT, code:1${toString i}, workspace, movetoworkspace, ${toString ws}"
         ]
        )
       9)
