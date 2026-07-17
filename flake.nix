@@ -33,11 +33,6 @@
        inherit pkgs;
 
        modules = [{
-         wayland.windowManager.hyprland = {
-           enable = true;
-           package = null;
-           portalPackage = null;
-          };
        }
        ./home.nix];
 
