@@ -48,22 +48,6 @@ imports = [
 
   wayland.windowManager.hyprland = {
     systemd.enable = true;
-    settings = {
-      bind =
-      [
-        "SUPER + RETURN, exec, ghostty"
-      ]
-      ++(
-      builtins.concatLists (builtins.genList (i:
-      let ws = i + 1;
-    in [
-      "SUPER + code:1${toString i}, workspace, ${toString ws}"
-      "SUPER SHIFT + code:1${toString i}, workspace, movetoworkspace, ${toString ws}"
-        ]
-       )
-      9)
-     );
-    };
   };
  
   services.hypridle = {
