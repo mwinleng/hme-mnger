@@ -19,6 +19,8 @@ imports = [
    hyprpaper
    hyprpolkitagent
    hyprshade
+   grim
+   slurp
   ];
 
   home.file = {
