@@ -42,9 +42,6 @@ services.polkit-gnome.enable = true; # polkit
   
   programs.helix = {
       enable = true;
-      settings = {
-        theme = "ataraxia";
-      };
   };
   
   programs.git = {
