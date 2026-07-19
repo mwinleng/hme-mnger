@@ -12,6 +12,8 @@ imports = [
   home.packages = with pkgs; [
    hypridle
    waybar
+   ttf-jetbrains-mono-nerd
+   alacritty
    brave
    kakoune
    nasm
