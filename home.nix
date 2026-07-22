@@ -11,8 +11,6 @@ imports = [
 
   home.packages = with pkgs; [
    hypridle
-   waybar
-   alacritty
    brave
    kakoune
    nasm
