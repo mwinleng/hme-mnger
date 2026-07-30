@@ -15,11 +15,7 @@
     hyprland = {
       url = "github:hyprwm/Hyprland";
     };
-    nix-colors.url = "github:misterio77/nix-colors";
-
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     };
   };
 
