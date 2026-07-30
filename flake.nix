@@ -18,10 +18,13 @@
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
-  outputs = { nixpkgs, home-manager, hyprland, ... }@inputs:
+  outputs = { nixpkgs, home-manager, hyprland, spicetify-nix, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      spicetify = spicetify-nix.lib.mkSpicetify pkgs {
+        enable = true;
+      };
     in
     {
      homeConfigurations."tuxi" = home-manager.lib.homeManagerConfiguration {

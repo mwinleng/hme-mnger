@@ -1,9 +1,8 @@
-{ config, pkgs, lib, nix-colors, ... }:
+{ config, pkgs, lib, spicetify-nix, ... }:
 
 {
 imports = [
-  nix-colors.homeManagerModules.default
-  spicetify-nix.homeManagerModules.spicetify 
+  ./flake.nix
 ];
   home.username = "tuxi";
   home.homeDirectory = "/home/tuxi";
