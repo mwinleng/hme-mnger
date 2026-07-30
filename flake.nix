@@ -18,7 +18,7 @@
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
-  outputs = { nixpkgs, home-manager, hyprland, nix-colors, ... }@inputs:
+  outputs = { nixpkgs, home-manager, hyprland, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -31,7 +31,7 @@
        }
        ./home.nix];
 
-       extraSpecialArgs = { inherit nix-colors; inherit inputs; };
+       extraSpecialArgs = { inherit inputs; };
      };
     };
 }
