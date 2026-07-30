@@ -16,7 +16,6 @@
       url = "github:hyprwm/Hyprland";
     };
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-    };
   };
 
   outputs = { nixpkgs, home-manager, hyprland, nix-colors, ... }@inputs:
