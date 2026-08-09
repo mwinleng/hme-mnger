@@ -1,4 +1,4 @@
-{ config, pkgs, lib, spicetify-nix, ... }:
+{ config, pkgs, lib, ... }:
 
 {
 imports = [

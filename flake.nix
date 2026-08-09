@@ -1,5 +1,6 @@
 {
-  description = "Home Manager configuration of tuxi";
+
+  description = "this flake is fucked";
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
@@ -15,24 +16,18 @@
     hyprland = {
       url = "github:hyprwm/Hyprland";
     };
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
-  outputs = { nixpkgs, home-manager, hyprland, spicetify-nix, ... }@inputs:
+  outputs = { nixpkgs, home-manager, hyprland, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      spicetify = spicetify-nix.lib.mkSpicetify pkgs {
-        enable = true;
-      };
     in
     {
      homeConfigurations."tuxi" = home-manager.lib.homeManagerConfiguration {
        inherit pkgs;
 
-       modules = [{
-       }
-       ./home.nix];
+       modules = [./home.nix];
 
        extraSpecialArgs = { inherit inputs; };
      };
