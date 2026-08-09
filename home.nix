@@ -7,7 +7,7 @@ imports = [
   home.username = "tuxi";
   home.homeDirectory = "/home/tuxi";
 
-  home.stateVersion = "26.05"; # Please read the comment before changing.
+  home.stateVersion = "26.11"; # Please read the comment before changing.
 
   home.packages = with pkgs; [
    hypridle

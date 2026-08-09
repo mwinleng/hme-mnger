@@ -13,12 +13,9 @@
          url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
          inputs.nixpkgs.follows = "nixpkgs";
       };
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-    };
   };
 
-  outputs = { nixpkgs, home-manager, hyprland, ... }@inputs:
+  outputs = { nixpkgs, home-manager, quickshell, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -29,7 +26,6 @@
 
        modules = [./home.nix];
 
-       extraSpecialArgs = { inherit inputs; };
      };
     };
 }
