@@ -12,7 +12,6 @@ imports = [
   home.packages = with pkgs; [
    hypridle
    cbonsai
-   brave
    kakoune
    nasm
    hyprlock
