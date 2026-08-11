@@ -1,6 +1,10 @@
 {
+<<<<<<< HEAD
+  description = "Home Manager configuration of tuxi";
+=======
 
- # description = "this flake is fucked";
+  description = "this flake is fucked";
+>>>>>>> parent of f95ef2d (Reapply "	modified:   flake.nix")
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
@@ -13,9 +17,18 @@
          url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
          inputs.nixpkgs.follows = "nixpkgs";
       };
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
+    };
+    nix-colors.url = "github:misterio77/nix-colors";
+
+    hyprland-plugins = {
+      url = "github:hyprwm/hyprland-plugins";
+      inputs.hyprland.follows = "hyprland";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, quickshell, ... }:
+  outputs = { nixpkgs, home-manager, hyprland, nix-colors, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -24,8 +37,11 @@
      homeConfigurations."tuxi" = home-manager.lib.homeManagerConfiguration {
        inherit pkgs;
 
-       modules = [./home.nix];
+       modules = [{
+       }
+       ./home.nix];
 
+       extraSpecialArgs = { inherit nix-colors; inherit inputs; };
      };
     };
 }
