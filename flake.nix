@@ -1,6 +1,6 @@
 {
 
-  description = "this flake is fucked";
+ # description = "this flake is fucked";
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
