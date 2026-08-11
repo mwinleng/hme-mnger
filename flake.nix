@@ -1,10 +1,6 @@
 {
-<<<<<<< HEAD
-  description = "Home Manager configuration of tuxi";
-=======
 
   description = "this flake is fucked";
->>>>>>> parent of f95ef2d (Reapply "	modified:   flake.nix")
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
