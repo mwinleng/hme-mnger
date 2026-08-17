@@ -19,9 +19,14 @@ imports = [
    hyprpaper
    hyprpolkitagent
    hyprshade
-   swaybg
    grim
    slurp
+   gsettings-desktop-schemas
+   gnome-themes-extra
+   papirus-icon-theme
+   bibata-cursors
+   nwg-look
+   qt6Packages.qt6ct
   ];
 
   home.file = {
@@ -34,11 +39,57 @@ imports = [
   programs.home-manager.enable = true;
 
 programs.fuzzel.enable = true; # Super+D in the default setting (app launcher)
-programs.swaylock.enable = true; # Super+Alt+L in the default setting (screen locker)
-programs.waybar.enable = true; # launch on startup in the default setting (bar)
 services.mako.enable = true; # notification daemon
-services.swayidle.enable = true; # idle management daemon
 services.polkit-gnome.enable = true; # polkit
+
+qt = {
+  enable = true;
+  platformTheme.name = "qtct";
+  style = {
+    name = "kvantum";
+  };
+};
+
+xdg.configFile."Kvantum/kvantum.kvconfig".text = ''
+    [General]
+    theme=Catppuccin-Mocha-Blue # Replace with your installed Kvantum theme name
+  '';
+
+gtk = {
+  enable = true;
+
+  theme = {
+    name = "Adwaita-dark";
+    package = pkgs.gnome-themes-extra;
+  };
+
+  iconTheme = {
+    name = "Papirus-Dark";
+    package = pkgs.papirus-icon-theme;
+  };
+
+  font = {
+    name = "Inter";
+    size = 11;
+  };
+};
+
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+    x11.enable = true;
+    package =pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 24;
+  };
+
+  home.sessionVariables = {
+    GTK_THEME = "Adwaita:dark";
+    XCURSOR_THEME = "Bibata-Modern-Classic";
+    XCURSOR_SIZE = "24";
+    QT_STYLE_OVERRIDE = "kvantum";
+    QT_AUTO_SCREEN_SCALE_FACTOR = "1";
+  };
   
   programs.helix = {
       enable = true;
