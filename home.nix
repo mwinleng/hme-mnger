@@ -39,10 +39,6 @@ imports = [
 
   programs.home-manager.enable = true;
  
-    fonts.packages =  with pkgs; [
-      nerd-fonts.fira-code
-    ];
-
     programs.fuzzel = {
 	enable = true;
 	settings = {
