@@ -10,7 +10,9 @@ imports = [
   home.stateVersion = "26.05"; # Please read the comment before changing.
 
   home.packages = with pkgs; [
+   swaylock
    hypridle
+   swaybg
    cbonsai
    brave
    kakoune
@@ -128,26 +130,15 @@ gtk = {
     };
   };
 
-  services.hypridle = {
-      enable = true;
-      settings = {
-        general = {
-          lock_cmd = "${pkgs.hyprlock}/bin/hyprlock";
-          before_sleep_cmd = "loginctl lock-session";
-          after_sleep_cmcd = "hyprctl dispatch dpms on";
-          };
-        
-        listener = [
-        {
-          timeout = 300; # 5 minutes
-          on-timeout = "loginctl lock-session";
-        }
-        {
-          timeout = 600; # 10 minutes
-          on-timeout = "hyprctl dispatch dpms off";
-          on-resume = "hyprctl dispatch dpms on";
-        }
-      ];
-     };
-  };
+    programs.swaylock = {
+	enable = true;
+	settings = {
+	    color = "808080";
+	    font-size = 24;
+	    indicator-idle-visible = false;
+	    indicator-radius = 100;
+	    line-color = "ffffff";
+	    show-failed-attempts = true;
+	};
+    };
 }
