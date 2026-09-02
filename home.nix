@@ -43,7 +43,7 @@ imports = [
 	enable = true;
 	settings = {
 	    main = {
-		font = "FiraCode Nerd Font:size=15";
+		font = "FiraCode Nerd Font:size=18";
 		lines = 5;
 		auto-select = true;
 	    };
