@@ -16,6 +16,7 @@ imports = [
    kakoune
    nasm
    hyprlock
+   hyprlauncher
    hyprpaper
    hyprpolkitagent
    hyprshade
@@ -37,10 +38,36 @@ imports = [
   };
 
   programs.home-manager.enable = true;
+ 
+    fonts.packages =  with pkgs; [
+      nerd-fonts.fira-code
+    ];
 
-programs.fuzzel.enable = true; # Super+D in the default setting (app launcher)
-services.mako.enable = true; # notification daemon
-services.polkit-gnome.enable = true; # polkit
+    programs.fuzzel = {
+	enable = true;
+	settings = {
+	    main = {
+		font = "FiraCode Nerd Font:size=12";
+		lines = 5;
+		auto-select = true;
+	    };
+	    colors = {
+		background = "14161Be5";
+		text = "F5F5F5FF";
+		selection-match = "A2D6F9ff";
+		match = "A2D6F9ff";
+		selection = "4F5258ff";
+		selection-text = "F5F5F5FF";
+		border = "A1A1A1FF";
+	    };
+	    border = {
+		radius = 0;
+		width = 1;
+	    };
+	};
+    };
+    services.mako.enable = true; # notification daemon
+    services.polkit-gnome.enable = true; # polkit
 
 qt = {
   enable = true;
