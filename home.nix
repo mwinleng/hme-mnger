@@ -36,7 +36,7 @@ imports = [
   };
 
   home.sessionVariables = {
-     EDITOR = "helix";
+     EDITOR = "nvim";
   };
 
   programs.home-manager.enable = true;
