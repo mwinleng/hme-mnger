@@ -4,6 +4,7 @@
 imports = [
   nix-colors.homeManagerModules.default
   ./wezterm.nix
+  ./git.nix
 ];
   home.username = "tuxi";
   home.homeDirectory = "/home/tuxi";
@@ -20,7 +21,6 @@ imports = [
    grim
    slurp
    gsettings-desktop-schemas
-   gnome-themes-extra
    nwg-look
    qt6Packages.qt6ct
   ];
