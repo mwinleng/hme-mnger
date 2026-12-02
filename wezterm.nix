@@ -16,7 +16,7 @@
 		font = wezterm.font("JetbrainsMono"),
 		font_size = 16.0,
 		color_scheme = 'Aco (Gogh)',  
-		text_background_opacity = 0.8,
+		text_background_opacity = 0.1,
 		initial_cols = 120,
 		initial_rows = 28
 		}
