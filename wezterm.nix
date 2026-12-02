@@ -10,6 +10,7 @@
 		top = 0;
 		bottom = 0;
 	    };
+	 };
 	extraConfig = ''
 		return {
 		font = wezterm.font("JetbrainsMono"),
@@ -21,5 +22,4 @@
 		}
 	    '';
 	};
-    };
 }
