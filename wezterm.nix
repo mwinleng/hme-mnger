@@ -3,8 +3,6 @@
     programs.wezterm = {
 	enable = true;
 	settings = {
-		color_scheme = "Aco (Gogh)";
-		font_size = 13;
 		hide_tab_bar_if_only_one_tab = true;
 		window_padding = {
 		left = 0;
@@ -12,7 +10,16 @@
 		top = 0;
 		bottom = 0;
 	    };
-        font = lib.generators.mkLuaInline ''wezterm.font("JetBrains Mono")'';
+	extraConfig = ''
+		return {
+		font = wezterm.font("JetbrainsMono"),
+		font_size = 16.0,
+		color_scheme = "Aco (Gogh)",  
+		text_background_opacity = 0.8,
+		initial_cols = 120,
+		initial_rows = 28
+		}
+	    '';
 	};
     };
 }
