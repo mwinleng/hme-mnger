@@ -85,14 +85,4 @@ imports = [
       enable = true;
   };
   
-  programs.git = {
-      enable = true;
-       settings = {
-        user = {
-            name = "mwinleng";
-            email = "mwindaacelengwe@gmail.com";
-          };
-    };
-  };
-
 }
