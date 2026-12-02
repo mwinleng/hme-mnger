@@ -3,6 +3,7 @@
 {
 imports = [
   nix-colors.homeManagerModules.default
+  ./wezterm.nix
 ];
   home.username = "tuxi";
   home.homeDirectory = "/home/tuxi";
