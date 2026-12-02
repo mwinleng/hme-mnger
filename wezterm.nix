@@ -3,7 +3,7 @@
     programs.wezterm = {
 	enable = true;
 	settings = {
-		color_scheme = "";
+		color_scheme = "Aco (Gogh)";
 		font_size = 13;
 		hide_tab_bar_if_only_one_tab = true;
 		window_padding = {
