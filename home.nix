@@ -12,22 +12,15 @@ imports = [
 
   home.packages = with pkgs; [
    swaylock
-   hypridle
    swaybg
    cbonsai
    brave
    kakoune
    nasm
-   hyprlock
-   hyprlauncher
-   hyprpaper
-   hyprpolkitagent
-   hyprshade
    grim
    slurp
    gsettings-desktop-schemas
    gnome-themes-extra
-   phinger-cursors
    nwg-look
    qt6Packages.qt6ct
   ];
@@ -67,20 +60,6 @@ imports = [
     services.mako.enable = true; # notification daemon
     services.polkit-gnome.enable = true; # polkit
 
-  home.pointerCursor = {
-    enable = true;
-    gtk.enable = true;
-    x11.enable = true;
-    package =pkgs.phinger-cursors;
-    name = "Phinger";
-    size = 24;
-  };
-
-  home.sessionVariables = {
-    XCURSOR_THEME = "Phinger";
-    XCURSOR_SIZE = "24";
-  };
-  
   programs.helix = {
       enable = true;
   };
